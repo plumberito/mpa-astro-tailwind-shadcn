@@ -12,7 +12,19 @@ import '../styles/global.css'
       rel="stylesheet"
     />
     <title>PLUMBERITO</title>
-  </head>
+  <script>
+  import * as Sentry from "@sentry/browser";
+
+  const dsn = import.meta.env.PUBLIC_SENTRY_DSN;
+  if (dsn) {
+    Sentry.init({
+      dsn,
+      environment: import.meta.env.MODE,
+    });
+  }
+</script>
+
+</head>
   <body class="min-h-screen">
     <slot />
   </body>
